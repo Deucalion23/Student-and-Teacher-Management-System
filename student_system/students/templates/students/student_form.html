@@ -4,8 +4,9 @@
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-md-7">
-        <div class="card main-card p-4">
-            <h3 class="fw-bold mb-3">{{ title|default:"Add Student" }}</h3>
+        <div class="card main-card form-card p-4 p-lg-5">
+            <span class="form-kicker">Record details</span>
+            <h2 class="section-title mb-4">{{ title|default:"Add Student" }}</h2>
             <form method="POST">
                 {% csrf_token %}
                 {{ form|crispy }}

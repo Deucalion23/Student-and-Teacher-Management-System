@@ -1,15 +1,15 @@
 {% extends 'students/base.html' %}
 
 {% block content %}
-<div class="card main-card p-4">
-    <ul class="nav nav-pills mb-4 pb-3 border-bottom">
+<div class="card main-card p-4 p-lg-5">
+    <ul class="nav nav-pills directory-tabs">
         <li class="nav-item">
             <a class="nav-link {% if role != 'teachers' %}active{% endif %}" href="{% url 'students_list' %}">
                 <i class="bi bi-mortarboard-fill me-1"></i> Students ({{ total_students }})
             </a>
         </li>
         <li class="nav-item ms-2">
-            <a class="nav-link {% if role == 'teachers' %}active bg-success{% endif %}" href="{% url 'teachers_list' %}">
+            <a class="nav-link {% if role == 'teachers' %}active{% endif %}" href="{% url 'teachers_list' %}">
                 <i class="bi bi-person-workspace me-1"></i> Teachers ({{ total_teachers }})
             </a>
         </li>
@@ -17,16 +17,18 @@
 
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
-            <h3 class="fw-bold mb-0">
+            <h2 class="section-title mb-1">
                 {% if role == 'teachers' %}
                     <i class="bi bi-person-workspace text-success me-2"></i>Teacher Records
                 {% else %}
                     <i class="bi bi-mortarboard-fill text-primary me-2"></i>Student Records
                 {% endif %}
-            </h3>
-            <small class="text-muted">
-                Total Students: <strong>{{ total_students }}</strong> | Total Teachers: <strong>{{ total_teachers }}</strong>
-            </small>
+            </h2>
+            <p class="stats-line mb-0">
+                <span>Total students <strong>{{ total_students }}</strong></span>
+                <span class="stats-divider"></span>
+                <span>Total teachers <strong>{{ total_teachers }}</strong></span>
+            </p>
         </div>
 
         <div class="d-flex gap-2">
@@ -39,7 +41,7 @@
         </div>
     </div>
 
-    <form method="GET" action="{% if role == 'teachers' %}{% url 'teachers_list' %}{% else %}{% url 'students_list' %}{% endif %}" class="row g-2 align-items-center bg-light p-3 rounded-3 mb-4 border">
+    <form method="GET" action="{% if role == 'teachers' %}{% url 'teachers_list' %}{% else %}{% url 'students_list' %}{% endif %}" class="row g-2 align-items-center records-toolbar mb-4">
         <div class="col-md-4">
             <label class="form-label small fw-semibold text-muted mb-1">Record Limit</label>
             <select name="limit" class="form-select" onchange="this.form.submit()">
@@ -63,8 +65,8 @@
     </form>
 
     <div class="table-responsive">
-        <table class="table table-hover table-bordered align-middle mb-0">
-            <thead class="table-dark">
+        <table class="table table-hover align-middle records-table">
+            <thead>
                 {% if role == 'teachers' %}
                 <tr>
                     <th>Teacher ID</th>
