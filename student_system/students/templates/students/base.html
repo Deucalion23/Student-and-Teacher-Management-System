@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student and Teacher Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f6f9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        main {
+            flex: 1;
+        }
+        .hero-banner {
+            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+            color: white;
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(13, 110, 253, 0.18);
+        }
+        .main-card {
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+        .table thead th {
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+<body>
+    <main class="container py-4">
+        <div class="hero-banner p-4 mb-4 text-center">
+            <h1 class="fw-bold mb-1">Welcome to the Student and Teacher Management System</h1>
+            <p class="mb-0 opacity-75">Manage Student &amp; Teacher Records</p>
+        </div>
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="py-3 mt-auto bg-white border-top">
+        <div class="container text-center text-muted">
+            <p class="mb-0">Copyright &copy; EFLDjango2026</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
