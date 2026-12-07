@@ -85,18 +85,10 @@ WSGI_APPLICATION = 'student_system.wsgi.application'
     #}
 #}
 DATABASES = {
-    'default': {
-        'default': dj_database_url.config(
-        default='postgresql://postgres:YOUR_LOCAL_PASSWORD@localhost:5432/student_information_db',
+    'default': dj_database_url.config(
+        default='postgresql://postgres:emman23@localhost:5432/student_information_db',
         conn_max_age=600
     )
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get('DB_NAME', 'student_information_db'),
-        'USER': os.environ.get('DB_USER', 'django_user'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', 'password'),
-        'HOST': os.environ.get('DB_HOST', 'localhost'),
-        'PORT': os.environ.get('DB_PORT', '5432'),
-    }
 }
 
 # Password validation
