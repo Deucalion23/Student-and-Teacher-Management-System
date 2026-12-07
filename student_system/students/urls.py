@@ -1,7 +1,9 @@
 from django.urls import path
+from django.views.generic import RedirectView
 from . import views
 
 urlpatterns = [
+    path("", RedirectView.as_view(pattern_name="students_list", permanent=False), name="home"),
     path("students/list/", views.students_list, name="students_list"),
     path("students/create/", views.student_create, name="student_create"),
     path("students/update/<int:pk>/", views.student_update, name="student_update"),
